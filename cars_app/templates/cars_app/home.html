@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Asosiy sahifa</title>
+</head>
+<body>
+
+<h1>Brandlar</h1>
+<ul>
+    {% for brand in brands %}
+        <li>{{ brand.name }}</li>
+    {% endfor %}
+</ul>
+
+<h1>Avtomobillar</h1>
+<ul>
+    {% for car in cars %}
+        <li>
+            <a href="/car/{{ car.id }}/">
+                {{ car.brand.name }} {{ car.model }} ({{ car.year }}) - {{ car.price }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
